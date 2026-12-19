@@ -44,9 +44,7 @@ def option_new_description() -> None:
     if not text:
         raise InputError("Project description cannot be empty.")
     print("Extracting profile...")
-    profile = extract_profile(
-        text
-    )  
+    profile = extract_profile(text)
     write_text(config.DESCRIPTION_FILE, text)
     write_json(config.PROFILE_FILE, profile)
     config.BILLING_FILE.unlink(missing_ok=True)

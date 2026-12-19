@@ -1,0 +1,27 @@
+{
+  "name": "Telemedicine Platform",
+  "budget_inr_per_month": 250000,
+  "description": "A telemedicine platform for a chain of clinics in India, allowing patients to book video consultations via a React Native mobile app and a Next.js web portal, powered by FastAPI microservices on Kubernetes.",
+  "tech_stack": {
+    "frontend": "react native, nextjs",
+    "backend": "python fastapi",
+    "container_orchestration": "kubernetes",
+    "database": "postgresql",
+    "cache": "redis",
+    "search": "elasticsearch",
+    "video": "webrtc",
+    "turn_server": "turn",
+    "storage": "object storage",
+    "messaging": "kafka",
+    "monitoring": "prometheus, grafana",
+    "hosting": "aws",
+    "region": "mumbai"
+  },
+  "non_functional_requirements": [
+    "99.9% uptime",
+    "data residency india",
+    "end-to-end encryption",
+    "auto-scaling",
+    "disaster recovery"
+  ]
+}

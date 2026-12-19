@@ -63,7 +63,7 @@ def extract_json(text: str) -> Any:
         return json.loads(text)
     except json.JSONDecodeError:
         pass
-    
+
     starts = [i for i in (text.find("{"), text.find("[")) if i != -1]
     end = max(text.rfind("}"), text.rfind("]"))
     if not starts or end <= min(starts):
