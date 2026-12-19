@@ -1,4 +1,3 @@
-# tests/test_llm_client.py
 import pytest
 
 from app.errors import LLMOutputError

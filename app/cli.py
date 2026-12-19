@@ -46,10 +46,9 @@ def option_new_description() -> None:
     print("Extracting profile...")
     profile = extract_profile(
         text
-    )  # extract first, so a failure doesn't leave half-state
+    )  
     write_text(config.DESCRIPTION_FILE, text)
     write_json(config.PROFILE_FILE, profile)
-    # Old billing/report belong to the previous project, so remove them
     config.BILLING_FILE.unlink(missing_ok=True)
     config.REPORT_FILE.unlink(missing_ok=True)
     print(

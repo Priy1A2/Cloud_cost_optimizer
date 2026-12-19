@@ -1,4 +1,3 @@
-# tests/test_extractor.py  (mocked LLM: no network)
 import pytest
 
 from app import llm_client, profile_extractor

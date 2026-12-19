@@ -20,10 +20,7 @@ def last_n_months(n: int = 3) -> list[str]:
 
 def generate_billing(profile: dict) -> list[dict]:
     budget = profile["budget_inr_per_month"]
-    # Logic 1: months = last_n_months(3)
     months = last_n_months(3)
-    # Logic 2: prompt = render(BILLING_USER, PROFILE_JSON=json.dumps(profile, indent=2),
-    #          MONTHS=", ".join(months), BUDGET=budget, LOW=int(budget*0.8), HIGH=int(budget*1.2))
     prompt = render(
         BILLING_USER,
         PROFILE_JSON=json.dumps(profile, indent=2),
@@ -33,7 +30,5 @@ def generate_billing(profile: dict) -> list[dict]:
         HIGH=int(budget * 1.2),
     )
 
-    # Logic 3: validator must take only (data) -> use a lambda: lambda d: validate_billing(d, budget)
     validator = lambda d: validate_billing(d, budget, months)
-    # Logic 4: return call_llm_json(BILLING_SYSTEM, prompt, <validator>)
     return call_llm_json(BILLING_SYSTEM, prompt, validator)

@@ -21,7 +21,7 @@ def call_llm(system: str, user: str, temperature: float = 0.2) -> str:
     """One chat-completion call. Returns the raw text of the reply."""
     s = get_settings()
     headers = {
-        "Authorization": f"Bearer {s.hf_token}",
+        "Authorization": f"Bearer {s.api_key}",
         "Content-Type": "application/json",
     }
     payload = {
@@ -39,6 +39,11 @@ def call_llm(system: str, user: str, temperature: float = 0.2) -> str:
         )
     except requests.RequestException as e:
         raise LLMError(f"Could not reach the LLM service: {e}") from e
+
+    if resp.status_code == 429:
+        raise LLMError(
+            "Rate limit reached. Wait a minute, or switch model/provider in .env."
+        )
 
     if resp.status_code != 200:
         raise LLMError(f"LLM API returned HTTP {resp.status_code}: {resp.text[:300]}")
@@ -58,7 +63,7 @@ def extract_json(text: str) -> Any:
         return json.loads(text)
     except json.JSONDecodeError:
         pass
-    # Fallback: slice from the first { or [ to the last } or ]
+    
     starts = [i for i in (text.find("{"), text.find("[")) if i != -1]
     end = max(text.rfind("}"), text.rfind("]"))
     if not starts or end <= min(starts):
