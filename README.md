@@ -55,7 +55,6 @@ Open `.env` and fill in the key for the provider you want to use.
 | `LLM_TIMEOUT` | Request timeout in seconds (default 90) |
 | `LLM_MAX_TOKENS` | Maximum reply length (default 4096) |
 
-Only the active provider's key is required. `.env` is git-ignored, so keys are never committed.
 
 ### Choosing a provider
 
@@ -185,11 +184,6 @@ The tests cover the analyzer, JSON extraction, schema rules, provider settings a
 - The Hugging Face path is implemented but I could not test it end to end because of the credits issue above.
 - Only the latest month is analyzed. There is no trend analysis across months yet.
 
-## Possible next steps
-
-- Azure- and GCP-specific billing formats
-- Trend analysis across months
-- Automatic wait-and-retry on rate limits
 
 ## Tools used
 
