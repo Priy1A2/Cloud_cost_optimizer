@@ -104,20 +104,21 @@ Output of option 2:
 
 ```
 Billing month : 2026-11
-Total cost    : ₹2,700.00
+Total cost    : ₹3,059.85
 Budget        : ₹3,000.00
-Variance      : ₹-300.00 (within budget)
-Recommendations: 8
+Variance      : ₹+59.85 (OVER budget)
+Recommendations: 7
 ```
+
 
 One of the recommendations from option 3:
 
 ```
-5. Deploy MinIO as Open-Source S3 Alternative  [open_source]
-   Service   : S3
-   Cost      : ₹250.00 -> save up to ₹250.00
-   Effort    : high | Risk: medium
-   Providers : AWS, Azure, GCP
+2. Migrate DocumentDB to self‑managed MongoDB on EC2 (open source)  [open_source]
+   Service   : DocumentDB
+   Cost      : ₹1,328.00 -> save up to ₹800.00
+   Effort    : medium | Risk: medium
+   Providers : AWS
 ```
 
 Complete generated files are in [`samples/`](samples/):
