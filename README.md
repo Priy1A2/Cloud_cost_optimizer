@@ -179,8 +179,10 @@ The tests cover the analyzer, JSON extraction, schema rules, provider settings a
 ## Limitations
 
 - The billing is synthetic and the savings figures are LLM estimates, not real pricing data.
-- Free-tier providers enforce rate limits. The app reports HTTP errors such as 402, 404 and 429 clearly but does not wait and retry automatically.
+- The billing has at most 6 records per month, so small components such as caches, queues and email services are left out of the analysis. Recommendations only cover services that appear in the billing.
+- The model can still suggest options that don't fit the workload, such as a CDN for real-time video. The prompt discourages this, but recommendations should be reviewed by a person.
 - Smaller models fail validation more often, usually on monthly totals. A larger model fixes most cases by changing `GROQ_MODEL` or `HF_MODEL`.
+- Free-tier providers enforce rate limits. The app reports HTTP errors such as 402, 404 and 429 clearly but does not wait and retry automatically.
 - The Hugging Face path is implemented but I could not test it end to end because of the credits issue above.
 - Only the latest month is analyzed. There is no trend analysis across months yet.
 
