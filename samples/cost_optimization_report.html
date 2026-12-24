@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>market analysis tool - Cost Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; color: #222; }
+    h1, h2 { margin-bottom: 8px; }
+    .summary { margin-bottom: 20px; padding: 12px; background: #f6f8fa; border: 1px solid #ddd; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+    th, td { border: 1px solid #ccc; padding: 8px 10px; text-align: left; }
+    th { background: #f0f0f0; }
+    .over-budget { color: #c62828; font-weight: bold; }
+    .under-budget { color: #2e7d32; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>market analysis tool</h1>
+  <div class="summary">
+    <p><strong>Total Cost:</strong> ₹3,059.85</p>
+    <p><strong>Monthly Budget:</strong> ₹3,000.00</p>
+    <p><strong>Variance:</strong> <span class="over-budget">₹+59.85 (Over budget)</span></p>
+    <p><strong>Potential Savings:</strong> ₹2,290.00</p>
+  </div>
+
+  <h2>Service Costs</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Service</th>
+        <th>Cost (INR)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>DocumentDB</td><td>₹1,328.00</td></tr><tr><td>CloudFront</td><td>₹1,182.75</td></tr><tr><td>EC2</td><td>₹309.60</td></tr><tr><td>CloudWatch</td><td>₹124.50</td></tr><tr><td>S3</td><td>₹115.00</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Recommendations</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Service</th>
+        <th>Potential Savings (INR)</th>
+        <th>Effort</th>
+        <th>Risk</th>
+        <th>Cloud Providers</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Switch CDN from CloudFront to Cloudflare Free Tier</td><td>CloudFront</td><td>₹900.00</td><td>low</td><td>low</td><td>AWS, GCP, Azure</td></tr><tr><td>Migrate DocumentDB to self‑managed MongoDB on EC2 (open source)</td><td>DocumentDB</td><td>₹800.00</td><td>medium</td><td>medium</td><td>AWS</td></tr><tr><td>Leverage Azure Cosmos DB (MongoDB API) for cost‑effective managed database</td><td>DocumentDB</td><td>₹300.00</td><td>medium</td><td>medium</td><td>Azure</td></tr><tr><td>Right‑size EC2 instances and adopt Reserved Instances</td><td>EC2</td><td>₹150.00</td><td>medium</td><td>low</td><td>AWS</td></tr><tr><td>Replace CloudWatch detailed metrics with open‑source Prometheus &amp; Grafana</td><td>CloudWatch</td><td>₹80.00</td><td>high</td><td>medium</td><td>AWS, GCP</td></tr><tr><td>Enable S3 Intelligent‑Tiering and lifecycle to Glacier</td><td>S3</td><td>₹40.00</td><td>low</td><td>low</td><td>AWS</td></tr><tr><td>Utilize GCP Cloud Storage Nearline for archival data</td><td>S3</td><td>₹20.00</td><td>low</td><td>low</td><td>GCP</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

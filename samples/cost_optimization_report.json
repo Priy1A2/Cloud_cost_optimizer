@@ -1,183 +1,172 @@
 {
-  "project_name": "Telemedicine Platform",
+  "project_name": "market analysis tool",
   "analysis": {
     "billing_month": "2026-11",
-    "total_monthly_cost": 260000.0,
-    "budget": 250000,
-    "budget_variance": 10000.0,
+    "total_monthly_cost": 3059.85,
+    "budget": 3000,
+    "budget_variance": 59.85,
     "service_costs": {
-      "EKS": 140000.0,
-      "RDS": 50000.0,
-      "DataTransfer-Out": 30000.0,
-      "S3": 22000.0,
-      "ElasticLoadBalancing": 10000.0,
-      "CloudWatch": 8000.0
+      "DocumentDB": 1328.0,
+      "CloudFront": 1182.75,
+      "EC2": 309.6,
+      "CloudWatch": 124.5,
+      "S3": 115.0
     },
     "category_costs": {
-      "compute": 140000.0,
-      "database": 50000.0,
-      "storage": 22000.0,
-      "networking": 40000.0,
-      "monitoring": 8000.0
+      "compute": 309.6,
+      "database": 1328.0,
+      "storage": 115.0,
+      "networking": 1182.75,
+      "monitoring": 124.5
     },
     "high_cost_services": {
-      "EKS": 140000.0
+      "DocumentDB": 1328.0,
+      "CloudFront": 1182.75
     },
     "is_over_budget": true
   },
   "recommendations": [
     {
-      "title": "Right‑size EKS node fleet",
-      "service": "EKS",
-      "current_cost": 140000.0,
-      "potential_savings": 30000,
-      "recommendation_type": "right_sizing",
-      "description": "Analyze actual CPU/memory usage and downsize or terminate under‑utilized node groups. Use cluster autoscaler and mixed‑instance types to match demand.",
-      "implementation_effort": "medium",
-      "risk_level": "low",
-      "steps": [
-        "Collect pod‑level metrics with Prometheus for 2 weeks",
-        "Identify over‑provisioned instance types and replace with smaller or spot instances",
-        "Enable Cluster Autoscaler with appropriate thresholds",
-        "Validate performance in staging before production rollout"
-      ],
-      "cloud_providers": [
-        "AWS",
-        "Azure",
-        "GCP"
-      ]
-    },
-    {
-      "title": "Commit to Reserved Instances / Savings Plans for EKS workers",
-      "service": "EKS",
-      "current_cost": 140000.0,
-      "potential_savings": 20000,
-      "recommendation_type": "reserved_pricing",
-      "description": "Purchase 1‑ or 3‑year Reserved Instances or Savings Plans for the most stable node groups to lock in lower rates.",
-      "implementation_effort": "low",
-      "risk_level": "low",
-      "steps": [
-        "Identify node groups with >70% steady‑state utilization",
-        "Select matching instance families for Reserved Instances or Savings Plans",
-        "Purchase the reservations via the AWS console (or Azure Reserved VM, GCP Committed Use)",
-        "Monitor usage to ensure reservation coverage and adjust as needed"
-      ],
-      "cloud_providers": [
-        "AWS",
-        "Azure",
-        "GCP"
-      ]
-    },
-    {
-      "title": "Right‑size RDS and migrate to Aurora Serverless",
-      "service": "RDS",
-      "current_cost": 50000.0,
-      "potential_savings": 15000,
-      "recommendation_type": "right_sizing",
-      "description": "Move from provisioned PostgreSQL instances to Aurora Serverless v2 and downgrade instance classes where possible.",
-      "implementation_effort": "medium",
-      "risk_level": "medium",
-      "steps": [
-        "Export a snapshot of the current PostgreSQL database",
-        "Create an Aurora Serverless v2 cluster in the Mumbai region",
-        "Migrate data using AWS Database Migration Service",
-        "Redirect application connection strings and decommission the old RDS instance"
-      ],
-      "cloud_providers": [
-        "AWS",
-        "Azure",
-        "GCP"
-      ]
-    },
-    {
-      "title": "Reduce DataTransfer‑Out via CDN and compression",
-      "service": "DataTransfer-Out",
-      "current_cost": 30000.0,
-      "potential_savings": 10000,
-      "recommendation_type": "optimization",
-      "description": "Serve static assets and video streams through CloudFront (or Azure CDN / Cloud CDN) and enable gzip/brotli compression to cut outbound traffic.",
-      "implementation_effort": "low",
-      "risk_level": "low",
-      "steps": [
-        "Create a CloudFront distribution with the S3 bucket and video origin",
-        "Enable HTTP compression and cache‑control headers on the edge",
-        "Update DNS to point to the CDN endpoint",
-        "Monitor data transfer metrics and adjust cache TTLs"
-      ],
-      "cloud_providers": [
-        "AWS",
-        "Azure",
-        "GCP"
-      ]
-    },
-    {
-      "title": "Apply S3 Lifecycle & Intelligent‑Tiering policies",
-      "service": "S3",
-      "current_cost": 22000.0,
-      "potential_savings": 8000,
-      "recommendation_type": "optimization",
-      "description": "Move infrequently accessed objects to IA/Glacier and automatically delete stale logs to lower storage spend.",
-      "implementation_effort": "low",
-      "risk_level": "low",
-      "steps": [
-        "Define lifecycle rules to transition objects >30 days to IA",
-        "Add a rule to move objects >90 days to Glacier Deep Archive",
-        "Set expiration for log files older than 180 days",
-        "Validate policy impact on a test bucket before full rollout"
-      ],
-      "cloud_providers": [
-        "AWS",
-        "Azure",
-        "GCP"
-      ]
-    },
-    {
-      "title": "Replace CloudWatch with open‑source Prometheus & Grafana",
-      "service": "CloudWatch",
-      "current_cost": 8000.0,
-      "potential_savings": 8000,
-      "recommendation_type": "open_source",
-      "description": "Run Prometheus on the EKS cluster and use Grafana for dashboards, eliminating paid CloudWatch metrics and alarms.",
-      "implementation_effort": "medium",
-      "risk_level": "low",
-      "steps": [
-        "Deploy the Prometheus Operator via Helm in the EKS cluster",
-        "Configure exporters for node, pod, and application metrics",
-        "Set up Grafana with pre‑built dashboards and Alertmanager for alerts",
-        "Disable non‑essential CloudWatch metric collection and delete alarms"
-      ],
-      "cloud_providers": [
-        "AWS",
-        "Azure",
-        "GCP"
-      ]
-    },
-    {
-      "title": "Swap managed ELB for Nginx Ingress Controller",
-      "service": "ElasticLoadBalancing",
-      "current_cost": 10000.0,
-      "potential_savings": 5000,
+      "title": "Switch CDN from CloudFront to Cloudflare Free Tier",
+      "service": "CloudFront",
+      "current_cost": 1182.75,
+      "potential_savings": 900.0,
       "recommendation_type": "alternative_provider",
-      "description": "Use an open‑source Nginx Ingress on the Kubernetes cluster to handle HTTP/S routing, keeping only a minimal external load balancer for TLS termination.",
-      "implementation_effort": "medium",
-      "risk_level": "medium",
+      "description": "Use Cloudflare's free CDN tier to serve static assets, reducing data transfer costs.",
+      "implementation_effort": "low",
+      "risk_level": "low",
       "steps": [
-        "Install the Nginx Ingress Controller via Helm in EKS",
-        "Migrate existing Ingress resources to the Nginx controller",
-        "Configure TLS certificates using cert‑manager",
-        "Delete the ALB/ELB resources and verify traffic flow"
+        "Create a Cloudflare account and add your domain.",
+        "Configure DNS to route traffic through Cloudflare.",
+        "Enable caching rules to cache static assets.",
+        "Disable CloudFront distribution after verification."
       ],
       "cloud_providers": [
         "AWS",
-        "Azure",
+        "GCP",
+        "Azure"
+      ]
+    },
+    {
+      "title": "Migrate DocumentDB to self‑managed MongoDB on EC2 (open source)",
+      "service": "DocumentDB",
+      "current_cost": 1328.0,
+      "potential_savings": 800.0,
+      "recommendation_type": "open_source",
+      "description": "Run MongoDB community edition on EC2 instances to eliminate managed DocumentDB charges.",
+      "implementation_effort": "medium",
+      "risk_level": "medium",
+      "steps": [
+        "Provision t3.medium EC2 instances in the same region as current workloads.",
+        "Install MongoDB Community Edition and configure replica set for high availability.",
+        "Migrate data using mongodump/mongorestore.",
+        "Update application connection strings to point to the new MongoDB endpoint."
+      ],
+      "cloud_providers": [
+        "AWS"
+      ]
+    },
+    {
+      "title": "Leverage Azure Cosmos DB (MongoDB API) for cost‑effective managed database",
+      "service": "DocumentDB",
+      "current_cost": 1328.0,
+      "potential_savings": 300.0,
+      "recommendation_type": "alternative_provider",
+      "description": "Use Azure Cosmos DB's serverless pricing with MongoDB API, which can be cheaper for intermittent workloads.",
+      "implementation_effort": "medium",
+      "risk_level": "medium",
+      "steps": [
+        "Create a Cosmos DB account with MongoDB API in Azure West Europe.",
+        "Migrate data using mongodump/mongorestore.",
+        "Update connection strings in the Node.js backend.",
+        "Decommission DocumentDB after validation."
+      ],
+      "cloud_providers": [
+        "Azure"
+      ]
+    },
+    {
+      "title": "Right‑size EC2 instances and adopt Reserved Instances",
+      "service": "EC2",
+      "current_cost": 309.6,
+      "potential_savings": 150.0,
+      "recommendation_type": "right_sizing",
+      "description": "Analyze utilization and move to smaller instance types, then purchase 1‑year Reserved Instances.",
+      "implementation_effort": "medium",
+      "risk_level": "low",
+      "steps": [
+        "Enable AWS Compute Optimizer to get instance size recommendations.",
+        "Downsize to the suggested instance type (e.g., t3.small).",
+        "Purchase 1‑year No‑Upfront Reserved Instances for the new size.",
+        "Monitor performance to ensure SLA compliance."
+      ],
+      "cloud_providers": [
+        "AWS"
+      ]
+    },
+    {
+      "title": "Replace CloudWatch detailed metrics with open‑source Prometheus & Grafana",
+      "service": "CloudWatch",
+      "current_cost": 124.5,
+      "potential_savings": 80.0,
+      "recommendation_type": "open_source",
+      "description": "Collect metrics with Prometheus on EC2 and visualize with Grafana, eliminating paid CloudWatch metrics.",
+      "implementation_effort": "high",
+      "risk_level": "medium",
+      "steps": [
+        "Launch a small EC2 instance to run Prometheus.",
+        "Install Node Exporter on application servers to expose metrics.",
+        "Deploy Grafana for dashboards.",
+        "Disable non‑essential CloudWatch detailed metrics."
+      ],
+      "cloud_providers": [
+        "AWS",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Enable S3 Intelligent‑Tiering and lifecycle to Glacier",
+      "service": "S3",
+      "current_cost": 115.0,
+      "potential_savings": 40.0,
+      "recommendation_type": "optimization",
+      "description": "Automatically move infrequently accessed objects to cheaper storage classes.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Enable Intelligent‑Tiering on the S3 bucket.",
+        "Add lifecycle rule to transition objects older than 30 days to Glacier.",
+        "Verify access patterns and adjust thresholds.",
+        "Monitor storage cost reports."
+      ],
+      "cloud_providers": [
+        "AWS"
+      ]
+    },
+    {
+      "title": "Utilize GCP Cloud Storage Nearline for archival data",
+      "service": "S3",
+      "current_cost": 115.0,
+      "potential_savings": 20.0,
+      "recommendation_type": "alternative_provider",
+      "description": "Store older market data in GCP Nearline storage, which is cheaper per GB.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Create a GCP bucket with Nearline storage class.",
+        "Set up cross‑cloud replication from S3 to the GCP bucket.",
+        "Update backup scripts to write to Nearline.",
+        "Delete archived objects from S3 after verification."
+      ],
+      "cloud_providers": [
         "GCP"
       ]
     }
   ],
   "summary": {
-    "total_potential_savings": 96000.0,
-    "savings_percentage": 36.92,
+    "total_potential_savings": 2290.0,
+    "savings_percentage": 74.84,
     "recommendations_count": 7,
-    "high_impact_recommendations": 1
+    "high_impact_recommendations": 2
   }
 }
