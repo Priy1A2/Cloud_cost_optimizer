@@ -47,8 +47,12 @@ def call_llm(system: str, user: str, temperature: float = 0.2) -> str:
 
     if resp.status_code != 200:
         raise LLMError(f"LLM API returned HTTP {resp.status_code}: {resp.text[:300]}")
+
     try:
-        return resp.json()["choices"][0]["message"]["content"]
+        choice = resp.json()["choices"][0]
+        if choice.get("finish_reason") == "length":
+            raise LLMError("LLM reply was cut off. Raise LLM_MAX_TOKENS in .env.")
+        return choice["message"]["content"]
     except (KeyError, IndexError, ValueError) as e:
         raise LLMError("Unexpected response format from LLM API") from e
 

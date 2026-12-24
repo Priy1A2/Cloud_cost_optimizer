@@ -29,7 +29,7 @@ def _clean(recs: list[dict], analysis: dict) -> list[dict]:
     for rec in recs:
         if rec["service"] in analysis["service_costs"]:
             rec["current_cost"] = analysis["service_costs"][rec["service"]]
-        rec["potential_savings"] = max(
-            0, min(rec["potential_savings"], rec["current_cost"])
+        rec["potential_savings"] = round(
+            float(max(0, min(rec["potential_savings"], rec["current_cost"]))), 2
         )
     return sorted(recs, key=lambda x: x["potential_savings"], reverse=True)

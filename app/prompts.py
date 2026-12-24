@@ -55,6 +55,9 @@ Rules:
 - Costs, quantities and units must be realistic and consistent (e.g. 720 hours for a server running all month).
 - Costs vary slightly month to month. resource_id is a plausible id that includes the project's theme.
 - cost_inr and usage_quantity are numbers, not strings.
+- If a resource's cost changes between months, its usage_quantity must change proportionally. Keep a consistent unit price per resource.
+- Cost shares must be realistic for the workload. Compute and data transfer usually dominate
+  for video and API-heavy platforms; storage and CDN rarely exceed compute unless the stack is storage-heavy.
 """
 
 
@@ -86,4 +89,7 @@ Rules:
 - Include at least one open_source recommendation (a free alternative to a paid service used).
 - Prioritise the highest-cost services. Each recommendation needs 2-4 concrete steps.
 - If the project is over budget, savings should be enough to bring it near the budget.
+- cloud_providers must list only the providers where the recommendation applies. When listing another provider, name its equivalent service in the steps.
+- Respect the profile's non-functional requirements. If data residency is required, any
+  migration step must name a region in that country. Do not assume resources the profile never mentions.
 """
